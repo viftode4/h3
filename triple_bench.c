@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
                 H3Index h;
                 if (which == 0) h = tripleFaceIjkToH3(&cells[n], res);
                 else if (which == 1) h = _faceIjkToH3(&cells[n], res);
-                else h = _faceIjkToH3Digitwise(&cells[n], res);
+                else h = refFaceIjkToH3(&cells[n], res);
                 sink ^= h;
             }
         }
