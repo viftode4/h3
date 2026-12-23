@@ -1,0 +1,17 @@
+name: bench1347
+on:
+  push:
+    branches: [bench-1347]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash ci-bench.sh 2>&1 | tee bench-out.txt
+      - run: cat bench-out.txt
